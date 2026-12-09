@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: 'BYD Drivers Argentina',
   description:
     'Comprá tu BYD a través de quien ya maneja uno. Dueños-embajadores, reserva online y retiro en concesionaria oficial.',
+  icons: {
+    icon: '/brand/icon.svg',
+    apple: '/brand/apple-touch.png',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

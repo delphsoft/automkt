@@ -103,7 +103,10 @@ export default function Home() {
         <img src={IMG.hero} alt="BYD Yuan Pro circulando por Buenos Aires al atardecer" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 45%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(8,10,20,0.42)' }} />
         <header style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '28px 40px' }}>
-          <Link href="/" style={{ color: '#fff', fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em' }}>BYD Drivers</Link>
+          <Link href="/" style={{ color: '#fff', fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <img src="/brand/icon.svg" alt="" width={32} height={32} />
+            BYD Drivers
+          </Link>
           <nav className="hero-desktop-nav" style={{ flexWrap: 'wrap', gap: 32, fontSize: 15, fontWeight: 500 }}>
             <a href="#modelos" style={{ color: '#fff' }}>Modelos</a>
             <a href="#como" style={{ color: '#fff' }}>Cómo funciona</a>

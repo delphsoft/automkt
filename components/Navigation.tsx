@@ -22,7 +22,10 @@ export default function Navigation() {
   return (
     <header className="site-nav">
       <nav className="site-nav-inner">
-        <Link href="/" className="site-logo">BYD Drivers</Link>
+        <Link href="/" className="site-logo">
+          <img src="/brand/icon.svg" alt="" width={28} height={28} />
+          BYD Drivers
+        </Link>
         <div className="site-nav-links">
           {links.map((l) => (
             <Link key={l.href} href={l.href}>{l.label}</Link>
