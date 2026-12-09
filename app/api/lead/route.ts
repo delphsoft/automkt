@@ -23,24 +23,46 @@ export async function POST(req: NextRequest) {
       ok: true,
       demo: true,
       id: `demo-${Date.now()}`,
-      message: 'Lead guardado en modo demo. Conectá Supabase para persistir.',
+      message: 'Lead guardado en modo demo. Conectá Supabase y corré las migraciones.',
     })
   }
 
   const db = getSupabase()
-  if (!db) return NextResponse.json({ error: 'Sin Supabase' }, { status: 503 })
+  if (!db) {
+    return NextResponse.json({
+      ok: true,
+      demo: true,
+      id: `demo-${Date.now()}`,
+      message: 'Sin cliente Supabase. Lead no persistido.',
+    })
+  }
 
-  const { data, error } = await db.rpc('create_lead', {
-    p_name: body.name ?? 'Lead',
-    p_email: body.email ?? null,
-    p_phone: body.phone ?? null,
-    p_city: body.city ?? null,
-    p_model_slug: body.modelSlug ?? null,
-    p_referrer_code: body.referrerCode ?? null,
-    p_profile: body.profile ?? {},
-    p_summary: body.summary ?? null,
-  })
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 400 })
-  return NextResponse.json({ ok: true, id: data })
+  try {
+    const { data, error } = await db.rpc('create_lead', {
+      p_name: body.name ?? 'Lead',
+      p_email: body.email ?? null,
+      p_phone: body.phone ?? null,
+      p_city: body.city ?? null,
+      p_model_slug: body.modelSlug ?? null,
+      p_referrer_code: body.referrerCode ?? null,
+      p_profile: body.profile ?? {},
+      p_summary: body.summary ?? null,
+    })
+    if (error) {
+      return NextResponse.json({
+        ok: true,
+        demo: true,
+        id: `demo-${Date.now()}`,
+        message: `Supabase aún no tiene create_lead (${error.message}). Corré supabase/002_multibrand_referrals.sql.`,
+      })
+    }
+    return NextResponse.json({ ok: true, id: data })
+  } catch (err) {
+    return NextResponse.json({
+      ok: true,
+      demo: true,
+      id: `demo-${Date.now()}`,
+      message: `No se pudo persistir el lead: ${err instanceof Error ? err.message : 'error'}`,
+    })
+  }
 }
