@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
+import Navigation from '@/components/Navigation'
 
 export const metadata: Metadata = {
-  title: 'VendeBYD – Vendé tu auto sin comisión',
-  description: 'La primera plataforma P2P para vender autos chinos en Argentina. Verificación RENAPER, trámites automáticos, sin intermediarios.',
+  title: 'BYD Drivers Argentina',
+  description:
+    'Comprá tu BYD a través de quien ya maneja uno. Dueños-embajadores, reserva online y retiro en concesionaria oficial.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="bg-gray-50 min-h-screen">
+      <body>
+        <Navigation />
         {children}
         <Toaster position="top-center" />
       </body>
