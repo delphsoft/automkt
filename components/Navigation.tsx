@@ -1,4 +1,5 @@
 'use client'
+import { useState } from 'react'
 import Link from 'next/link'
 import { useAuth } from '@/hooks/useAuth'
 import { usePathname } from 'next/navigation'
@@ -15,6 +16,7 @@ const links = [
 export default function Navigation() {
   const { user, logout } = useAuth()
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
   if (pathname === '/') return null
 
   return (
@@ -26,7 +28,7 @@ export default function Navigation() {
             <Link key={l.href} href={l.href}>{l.label}</Link>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+        <div className="site-nav-cta">
           {isDemoMode && <span style={{ fontSize: 12, color: 'var(--text-2)' }}>DEMO</span>}
           {user ? (
             <>
@@ -40,7 +42,22 @@ export default function Navigation() {
             </>
           )}
         </div>
+        <button type="button" className="nav-burger" aria-label="Abrir menú" onClick={() => setOpen(true)}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0B1020" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+            <path d="M3 6h12M3 12h12" />
+          </svg>
+        </button>
       </nav>
+      {open && (
+        <div className="nav-sheet">
+          <button type="button" className="nav-sheet-close" aria-label="Cerrar menú" onClick={() => setOpen(false)}>×</button>
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
+          ))}
+          <Link href="/auth/login" onClick={() => setOpen(false)}>Ingresar</Link>
+          <Link href="/dueno" className="btn-red" onClick={() => setOpen(false)}>Ser referente</Link>
+        </div>
+      )}
     </header>
   )
 }

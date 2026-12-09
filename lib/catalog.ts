@@ -361,9 +361,9 @@ export const LEVELS = [
 export const REWARDS = [
   { name: 'Service oficial de 10.000 km', points: 1500 },
   { name: 'Accesorios oficiales', points: 2500 },
-  { name: 'Bonificación en el seguro', points: 4000 },
+  { name: 'Bonificación en el seguro de tu BYD', points: 4000 },
   { name: 'Service completo y revisión de batería', points: 7000 },
-  { name: 'Crédito para el próximo BYD', points: 12000 },
+  { name: 'Crédito para tu próximo BYD', points: 12000 },
 ] as const
 
 /** Estimación ilustrativa de la calculadora (propuesta, 55% de cierre). */
